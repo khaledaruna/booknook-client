@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
-import { signIn, signUp } from "@/lib/auth-client";
+import { signIn,signOut, signUp } from "@/lib/auth-client";
 
 type AuthMode = "login" | "register";
 
@@ -51,9 +51,16 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           password,
           image: String(form.get("image") ?? "").trim(),
         });
-        if (result.error) throw new Error(result.error.message ?? "Registration failed");
-        toast.success("Account created. You can now log in.");
-        router.push(`/login${destination !== "/" ? `?callbackUrl=${encodeURIComponent(destination)}` : ""}`);
+        if (result.error) {
+          throw new Error(result.error.message ?? "Registration failed");
+        }
+
+        // Sign out because Better Auth automatically signs in after registration.
+        await signOut();
+
+        toast.success("Account created. Please log in.");
+        router.replace("/login");
+        router.refresh();
       } else {
         const result = await signIn.email({ email, password, callbackURL: destination });
         if (result.error) throw new Error(result.error.message ?? "Login failed");
