@@ -2862,7 +2862,7 @@ textarea {
 .book-form {
   padding: 32px;
   width: 60%;
-  margin: auto;
+ 
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--card);

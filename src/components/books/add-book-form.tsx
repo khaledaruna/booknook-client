@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { apiRequest } from "@/lib/api-client";
@@ -68,7 +69,20 @@ export function AddBookForm() {
         <div className="field-group"><label htmlFor="userName">Added by</label><input className="input" id="userName" value={session?.user.name ?? "Loading…"} readOnly /></div>
         <div className="field-group"><label htmlFor="userEmail">Email</label><input className="input" id="userEmail" value={session?.user.email ?? "Loading…"} readOnly /></div>
       </div>
-      <button className="button btn form-submit" type="submit" disabled={submitting || !session}>{submitting ? "Uploading and saving…" : "Add Book"}</button>
+        <button
+          className="button btn form-submit"
+          type="submit"
+          disabled={submitting || !session}
+        >
+          {submitting ? (
+            <>
+              <LoaderCircle className="h-5 w-5 animate-spin" />
+              Uploading and saving...
+            </>
+          ) : (
+            "Add Book"
+          )}
+        </button>
     </form>
   );
 }

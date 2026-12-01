@@ -136,8 +136,15 @@ export default function MyBorrowsPage() {
 
   if (isPending || loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-background">
-        <LoaderCircle className="h-9 w-9 animate-spin text-primary" />
+        <div
+        className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-background"
+        role="status"
+      >
+        <LoaderCircle className="h-10 w-10 animate-spin text-primary" />
+
+        <p className="text-sm font-medium text-muted-foreground">
+          Loading your borrowed books...
+        </p>
       </div>
     );
   }

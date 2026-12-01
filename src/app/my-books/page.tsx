@@ -166,8 +166,15 @@ export default function MyBooksPage() {
 
   if (isPending || loading) {
     return (
-      <main className="site-container flex min-h-[60vh] items-center justify-center">
-        <LoaderCircle className="h-8 w-8 animate-spin" />
+      <main
+        className="site-container flex min-h-[60vh] flex-col items-center justify-center gap-4"
+        role="status"
+      >
+        <LoaderCircle className="h-10 w-10 animate-spin text-primary" />
+
+        <p className="text-sm font-medium text-muted-foreground">
+          Loading your books...
+        </p>
       </main>
     );
   }
