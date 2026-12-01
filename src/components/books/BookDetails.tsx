@@ -89,11 +89,11 @@ export function BookDetails({ id }: { id: string }) {
         body: JSON.stringify({ bookId: book._id }),
       });
 
-      setBook((current) =>
+    setBook((current) =>
         current
           ? {
               ...current,
-              availableCopies: current.availableCopies - 1,
+              availableCopies: Math.max(0, current.availableCopies - 1),
             }
           : current
       );
@@ -261,30 +261,30 @@ export function BookDetails({ id }: { id: string }) {
         </div>
       </main>
 
-    <dialog
-        className="book-borrow-dialog"
-        ref={dialogRef}
-        >
-        <div className="book-dialog-content">
-            <h2>Ready to start reading?</h2>
+    <dialog className="book-borrow-dialog" ref={dialogRef}>
+      <div className="book-dialog-content">
+        <h2>Ready to start reading?</h2>
+        <p>{book.title}</p>
 
-            <p>{book.title}</p>
-
-            <button
+        <div className="book-dialog-actions">
+          <button
             type="button"
+            className="dialog-cancel-btn"
             onClick={() => dialogRef.current?.close()}
-            >
+          >
             Cancel
-            </button>
+          </button>
 
-            <button
+          <button
             type="button"
+            className="dialog-confirm-btn"
             onClick={confirmBorrow}
             disabled={borrowing}
-            >
+          >
             {borrowing ? "Processing..." : "Confirm Borrow"}
-            </button>
+          </button>
         </div>
+      </div>
     </dialog>
     </>
   );

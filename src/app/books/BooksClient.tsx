@@ -3,13 +3,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   BookOpen,
   Search,
   LoaderCircle,
-  ArrowRight,
 } from "lucide-react";
+import { toast } from "sonner";
 import { apiRequest, ApiError } from "@/lib/api-client";
+import { useSession } from "@/lib/auth-client";
 import type {
   Book,
   BooksApiResponse,
@@ -28,6 +30,9 @@ const categories = [
 type CategoryFilter = (typeof categories)[number];
 
 export default function BooksClient() {
+  const router = useRouter();
+  const { data: session, isPending: sessionLoading } = useSession();
+
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -82,24 +87,37 @@ export default function BooksClient() {
     });
   }, [books, search, category]);
 
+  function handleProtectedBookClick(
+    e: React.MouseEvent<HTMLAnchorElement>,
+    bookId: string
+  ) {
+    if (!sessionLoading && !session?.user) {
+      e.preventDefault();
+      toast.info("Please log in to view book details.");
+      router.push(
+        `/login?callbackUrl=${encodeURIComponent(`/books/${bookId}`)}`
+      );
+    }
+  }
+
   return (
-    <section className="min-h-screen bg-[#faf9f5] px-5 py-16">
+    <section className="min-h-screen bg-background px-5 py-16 text-foreground">
       <div className="mx-auto max-w-7xl">
         {/* Page heading */}
         <div className="mb-12 text-center">
-          <span className="mb-4 inline-flex items-center gap-2 text-xs font-bold tracking-[2px] text-[#bd7656]">
+          <span className="mb-4 inline-flex items-center gap-2 text-xs font-bold tracking-[2px] text-[#bd7656] dark:text-[#d98a64]">
             <BookOpen size={16} />
             EXPLORE THE COLLECTION
           </span>
 
-          <h1 className="font-serif text-4xl font-bold text-[#20392c] md:text-5xl">
+          <h1 className="font-serif text-4xl font-bold text-foreground md:text-5xl">
             Discover Your Next
-            <span className="block italic text-[#bd7656]">
+            <span className="block italic text-[#bd7656] dark:text-[#d98a64]">
               Favorite Book.
             </span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl leading-7 text-gray-600">
+          <p className="mx-auto mt-5 max-w-xl leading-7 text-muted-foreground">
             Explore our growing collection of books.
             Find a story, learn something new, and
             discover your next great read.
@@ -108,15 +126,15 @@ export default function BooksClient() {
 
         {/* Search */}
         <div className="mx-auto mb-8 max-w-2xl">
-          <div className="flex items-center gap-3 rounded-xl border border-[#e8e5db] bg-white px-4 py-3 shadow-sm">
-            <Search className="text-[#bd7656]" size={21} />
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-sm">
+            <Search className="text-[#bd7656] dark:text-[#d98a64]" size={21} />
 
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by book title or author..."
-              className="w-full bg-transparent text-sm text-[#20392c] outline-none"
+              className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
             />
           </div>
         </div>
@@ -130,8 +148,8 @@ export default function BooksClient() {
               onClick={() => setCategory(item)}
               className={`rounded-full border px-5 py-2 text-sm font-semibold transition ${
                 category === item
-                  ? "border-[#244c3a] bg-[#244c3a] text-white"
-                  : "border-[#deded5] bg-white text-[#244c3a] hover:border-[#bd7656] hover:text-[#bd7656]"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-foreground hover:border-[#bd7656] hover:text-[#bd7656]"
               }`}
             >
               {item}
@@ -141,8 +159,8 @@ export default function BooksClient() {
 
         {/* Loading */}
         {loading && (
-          <div className="flex min-h-64 flex-col items-center justify-center gap-4 text-[#244c3a]">
-            <LoaderCircle size={35} className="animate-spin" />
+          <div className="flex min-h-64 flex-col items-center justify-center gap-4 text-muted-foreground">
+            <LoaderCircle size={35} className="animate-spin text-primary" />
             <p>Loading our book collection...</p>
           </div>
         )}
@@ -150,11 +168,11 @@ export default function BooksClient() {
         {/* Error */}
         {!loading && error && (
           <div className="py-16 text-center">
-            <p className="mb-5 text-red-600">{error}</p>
+            <p className="mb-5 text-red-600 dark:text-red-400">{error}</p>
 
             <button
               onClick={() => void loadBooks()}
-              className="rounded-lg bg-[#244c3a] px-6 py-3 text-white hover:bg-[#bd7656]"
+              className="rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-[#bd7656] hover:text-white"
             >
               Try Again
             </button>
@@ -165,24 +183,27 @@ export default function BooksClient() {
         {!loading && !error && (
           <>
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="font-serif text-2xl font-bold text-[#20392c]">
+              <h2 className="font-serif text-2xl font-bold text-foreground">
                 Our Collection
               </h2>
 
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-muted-foreground">
                 {filteredBooks.length} books found
               </p>
             </div>
 
             {filteredBooks.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#d9d6c9] py-20 text-center">
-                <BookOpen size={40} className="mx-auto mb-4 text-[#bd7656]" />
+              <div className="rounded-xl border border-dashed border-border bg-card py-20 text-center">
+                <BookOpen
+                  size={40}
+                  className="mx-auto mb-4 text-[#bd7656] dark:text-[#d98a64]"
+                />
 
-                <h3 className="font-serif text-xl font-bold text-[#20392c]">
+                <h3 className="font-serif text-xl font-bold text-foreground">
                   No books found
                 </h3>
 
-                <p className="mt-2 text-gray-500">
+                <p className="mt-2 text-muted-foreground">
                   Try another title, author or category.
                 </p>
               </div>
@@ -191,10 +212,14 @@ export default function BooksClient() {
                 {filteredBooks.map((book) => (
                   <article
                     key={book._id}
-                    className="overflow-hidden rounded-xl border border-[#eeeae0] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                    className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                   >
-                    <Link href={`/books/${book._id}`} className="block">
-                      <div className="relative h-72 overflow-hidden bg-[#f0ede4]">
+                    <Link
+                      href={`/books/${book._id}`}
+                      onClick={(e) => handleProtectedBookClick(e, book._id)}
+                      className="block"
+                    >
+                      <div className="relative h-72 overflow-hidden bg-muted">
                         <Image
                           src={book.image}
                           alt={`Cover of ${book.title}`}
@@ -204,27 +229,33 @@ export default function BooksClient() {
                           className="object-cover transition duration-500 hover:scale-105"
                         />
 
-                        <span className="absolute bottom-4 left-4 rounded-md bg-white px-3 py-2 text-xs font-bold text-[#244c3a]">
+                        <span className="absolute bottom-4 left-4 rounded-md border border-border bg-card/95 px-3 py-1.5 text-xs font-bold text-foreground backdrop-blur">
                           {book.category}
                         </span>
                       </div>
                     </Link>
 
                     <div className="p-5">
-                      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#bd7656]">
+                      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#bd7656] dark:text-[#d98a64]">
                         By {book.author}
                       </p>
 
-                      <h3 className="min-h-14 font-serif text-xl font-bold text-[#20392c]">
-                        {book.title}
+                      <h3 className="min-h-14 font-serif text-xl font-bold text-foreground">
+                        <Link
+                          href={`/books/${book._id}`}
+                          onClick={(e) => handleProtectedBookClick(e, book._id)}
+                          className="transition hover:text-[#bd7656] dark:hover:text-[#d98a64]"
+                        >
+                          {book.title}
+                        </Link>
                       </h3>
 
-                      <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#eeeae0] pt-4">
+                      <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-4">
                         <span
                           className={`text-xs font-semibold ${
                             book.availableCopies > 0
-                              ? "text-green-700"
-                              : "text-red-600"
+                              ? "text-emerald-700 dark:text-emerald-400"
+                              : "text-rose-600 dark:text-rose-400"
                           }`}
                         >
                           {book.availableCopies > 0
@@ -234,10 +265,10 @@ export default function BooksClient() {
 
                         <Link
                           href={`/books/${book._id}`}
-                          className="inline-flex items-center gap-2 rounded-md bg-[#244c3a] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#bd7656]"
+                          onClick={(e) => handleProtectedBookClick(e, book._id)}
+                          className="link link-hover inline-flex items-center gap-1 text-sm font-semibold text-primary transition hover:text-[#bd7656] dark:hover:text-[#d98a64]"
                         >
-                          View Details
-                          <ArrowRight size={15} />
+                          View details <span aria-hidden="true">→</span>
                         </Link>
                       </div>
                     </div>

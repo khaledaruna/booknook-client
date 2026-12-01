@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Providers from "@/components/providers";
-
+import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.BETTER_AUTH_URL || "http://localhost:3000"
+    process.env.BETTER_AUTH_URL ?? "https://booknook-oita.vercel.app"
   ),
 
   title: {
@@ -42,10 +43,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+
       <body
         className="flex min-h-screen flex-col"
         suppressHydrationWarning
       >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
         <Providers>
           <Navbar />
 
@@ -53,6 +61,7 @@ export default function RootLayout({
 
           <Footer />
         </Providers>
+        </ThemeProvider>
       </body>
     </html>
   );

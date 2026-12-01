@@ -3,16 +3,22 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
   LoaderCircle,
   RefreshCw,
 } from "lucide-react";
+import { toast } from "sonner";
 import { apiRequest, ApiError } from "@/lib/api-client";
+import { useSession } from "@/lib/auth-client";
 import type { Book, BooksApiResponse } from "@/types/book.types";
 
 export function NewArrivals() {
+  const router = useRouter();
+  const { data: session, isPending: sessionLoading } = useSession();
+
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -61,6 +67,19 @@ export function NewArrivals() {
     setLoading(true);
     setError("");
     void loadBooks();
+  }
+
+  function handleViewDetailsClick(
+    e: React.MouseEvent<HTMLAnchorElement>,
+    bookId: string
+  ) {
+    if (!sessionLoading && !session?.user) {
+      e.preventDefault();
+      toast.info("Please log in to view book details.");
+      router.push(
+        `/login?callbackUrl=${encodeURIComponent(`/books/${bookId}`)}`
+      );
+    }
   }
 
   return (
@@ -129,6 +148,7 @@ export function NewArrivals() {
               <article className="new-arrivals-card" key={book._id}>
                 <Link
                   href={`/books/${book._id}`}
+                  onClick={(e) => handleViewDetailsClick(e, book._id)}
                   className="new-arrivals-image-link"
                 >
                   <div className="new-arrivals-image">
@@ -156,7 +176,12 @@ export function NewArrivals() {
                   <p className="new-arrivals-author">BY {book.author}</p>
 
                   <h3>
-                    <Link href={`/books/${book._id}`}>{book.title}</Link>
+                    <Link
+                      href={`/books/${book._id}`}
+                      onClick={(e) => handleViewDetailsClick(e, book._id)}
+                    >
+                      {book.title}
+                    </Link>
                   </h3>
 
                   <div className="new-arrivals-card-footer">
@@ -174,10 +199,10 @@ export function NewArrivals() {
 
                     <Link
                       href={`/books/${book._id}`}
-                  
-                      className="new-arrivals-details-button"
-                    >View Details
-                      <ArrowRight size={16} />
+                      onClick={(e) => handleViewDetailsClick(e, book._id)}
+                      className="link link-hover inline-flex items-center gap-1 text-sm font-semibold text-primary transition hover:text-[#bd7656] dark:hover:text-[#d98a64]"
+                    >
+                      View details <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>

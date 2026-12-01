@@ -1,5 +1,3 @@
-// app/my-borrows/page.tsx
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -138,31 +136,31 @@ export default function MyBorrowsPage() {
 
   if (isPending || loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <LoaderCircle className="h-9 w-9 animate-spin text-[#244c3a]" />
+      <div className="flex min-h-[60vh] items-center justify-center bg-background">
+        <LoaderCircle className="h-9 w-9 animate-spin text-primary" />
       </div>
     );
   }
 
   if (!session?.user) {
     return (
-      <section className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-4 text-center">
-        <div className="mb-5 rounded-full bg-[#edf2ed] p-5 text-[#244c3a]">
+      <section className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center bg-background px-4 text-center">
+        <div className="mb-5 rounded-full bg-muted p-5 text-primary">
           <BookOpen size={36} />
         </div>
 
-        <h1 className="text-2xl font-bold text-[#20392c]">
+        <h1 className="text-2xl font-bold text-foreground">
           Your Borrowing History
         </h1>
 
-        <p className="mt-3 max-w-md text-gray-500">
+        <p className="mt-3 max-w-md text-muted-foreground">
           Please log in to see the books you have borrowed and manage your
           returns.
         </p>
 
         <Link
           href="/login"
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#244c3a] px-6 py-3 font-semibold text-white transition hover:bg-[#20392c]"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-[#bd7656] hover:text-white"
         >
           Log In
           <ArrowRight size={18} />
@@ -175,19 +173,19 @@ export default function MyBorrowsPage() {
   const returnedBorrows = borrows.filter((record) => record.returned).length;
 
   return (
-    <main className="min-h-screen bg-[#faf9f5] px-4 py-12 sm:px-6">
+    <main className="min-h-screen bg-background px-4 py-12 text-foreground sm:px-6">
       <div className="mx-auto max-w-6xl">
         {/* Page Heading */}
         <div className="mb-9">
-          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#bd7656]">
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#bd7656] dark:text-[#d98a64]">
             BookNook Library
           </span>
 
-          <h1 className="mt-2 text-3xl font-bold text-[#20392c] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
             My Borrowed Books
           </h1>
 
-          <p className="mt-3 max-w-xl text-gray-500">
+          <p className="mt-3 max-w-xl text-muted-foreground">
             Keep track of your reading journey, check return dates, and manage
             your borrowed books.
           </p>
@@ -195,27 +193,29 @@ export default function MyBorrowsPage() {
 
         {/* Summary */}
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
-          <div className="flex items-center gap-4 rounded-xl border border-[#eeeae0] bg-white p-5 shadow-sm">
-            <div className="rounded-full bg-[#edf2ed] p-3 text-[#244c3a]">
+          <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm">
+            <div className="rounded-full bg-muted p-3 text-primary">
               <BookOpen size={24} />
             </div>
 
             <div>
-              <p className="text-sm text-gray-500">Currently Borrowed</p>
-              <p className="text-2xl font-bold text-[#20392c]">
+              <p className="text-sm text-muted-foreground">
+                Currently Borrowed
+              </p>
+              <p className="text-2xl font-bold text-foreground">
                 {activeBorrows}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 rounded-xl border border-[#eeeae0] bg-white p-5 shadow-sm">
-            <div className="rounded-full bg-[#f8eee8] p-3 text-[#bd7656]">
+          <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm">
+            <div className="rounded-full bg-muted p-3 text-[#bd7656] dark:text-[#d98a64]">
               <CheckCircle2 size={24} />
             </div>
 
             <div>
-              <p className="text-sm text-gray-500">Books Returned</p>
-              <p className="text-2xl font-bold text-[#20392c]">
+              <p className="text-sm text-muted-foreground">Books Returned</p>
+              <p className="text-2xl font-bold text-foreground">
                 {returnedBorrows}
               </p>
             </div>
@@ -224,8 +224,8 @@ export default function MyBorrowsPage() {
 
         {/* Error Message */}
         {error && (
-          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4">
-            <p className="text-sm text-red-700">{error}</p>
+          <div className="mb-6 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4">
+            <p className="text-sm text-rose-700 dark:text-rose-300">{error}</p>
 
             <button
               type="button"
@@ -233,7 +233,7 @@ export default function MyBorrowsPage() {
                 setLoading(true);
                 fetchBorrows();
               }}
-              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-red-700 hover:underline"
+              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-rose-700 hover:underline dark:text-rose-300"
             >
               <RotateCcw size={15} />
               Try Again
@@ -243,23 +243,23 @@ export default function MyBorrowsPage() {
 
         {/* Empty State */}
         {!error && borrows.length === 0 && (
-          <div className="rounded-2xl border border-[#eeeae0] bg-white px-6 py-16 text-center shadow-sm">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#edf2ed] text-[#244c3a]">
+          <div className="rounded-2xl border border-border bg-card px-6 py-16 text-center text-card-foreground shadow-sm">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-muted text-primary">
               <BookOpen size={30} />
             </div>
 
-            <h2 className="text-xl font-bold text-[#20392c]">
+            <h2 className="text-xl font-bold text-foreground">
               No borrowed books yet
             </h2>
 
-            <p className="mx-auto mt-3 max-w-md text-sm text-gray-500">
+            <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
               Your reading journey starts here. Explore our collection and
               borrow your first book.
             </p>
 
             <Link
               href="/books"
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#244c3a] px-6 py-3 font-semibold text-white transition hover:bg-[#20392c]"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-[#bd7656] hover:text-white"
             >
               Explore Books
               <ArrowRight size={18} />
@@ -276,10 +276,10 @@ export default function MyBorrowsPage() {
               return (
                 <article
                   key={record._id}
-                  className="flex flex-col gap-5 rounded-2xl border border-[#eeeae0] bg-white p-4 shadow-sm transition hover:shadow-md sm:flex-row sm:items-center sm:p-5"
+                  className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-sm transition hover:shadow-md sm:flex-row sm:items-center sm:p-5"
                 >
                   {/* Book Cover */}
-                  <div className="h-36 w-28 shrink-0 overflow-hidden rounded-lg bg-[#f0ede4]">
+                  <div className="h-36 w-28 shrink-0 overflow-hidden rounded-lg bg-muted">
                     {record.bookImage ? (
                       <img
                         src={record.bookImage}
@@ -287,7 +287,7 @@ export default function MyBorrowsPage() {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-[#244c3a]">
+                      <div className="flex h-full items-center justify-center text-primary">
                         <BookOpen size={32} />
                       </div>
                     )}
@@ -299,32 +299,38 @@ export default function MyBorrowsPage() {
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-semibold ${
                           record.returned
-                            ? "bg-gray-100 text-gray-600"
-                            : "bg-[#f8eee8] text-[#a76142]"
+                            ? "bg-muted text-muted-foreground"
+                            : "bg-[#bd7656]/15 text-[#a76142] dark:text-[#d98a64]"
                         }`}
                       >
                         {record.returned ? "Returned" : "Currently Borrowed"}
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-bold text-[#20392c] sm:text-xl">
+                    <h2 className="text-lg font-bold text-foreground sm:text-xl">
                       {record.bookTitle || "Unknown Book"}
                     </h2>
 
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       Borrowed by {record.userName || session.user.name}
                     </p>
 
-                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-500">
+                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
                       <div className="flex items-center gap-2">
-                        <CalendarDays size={16} className="text-[#bd7656]" />
+                        <CalendarDays
+                          size={16}
+                          className="text-[#bd7656] dark:text-[#d98a64]"
+                        />
                         <span>
                           Borrowed: {formatDate(record.borrowDate)}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <Clock size={16} className="text-[#bd7656]" />
+                        <Clock
+                          size={16}
+                          className="text-[#bd7656] dark:text-[#d98a64]"
+                        />
                         <span>
                           Due date: {formatDate(record.returnDate)}
                         </span>
@@ -335,7 +341,7 @@ export default function MyBorrowsPage() {
                   {/* Return Action */}
                   <div className="shrink-0 sm:self-center">
                     {record.returned ? (
-                      <span className="inline-flex items-center gap-2 rounded-lg bg-[#edf2ed] px-4 py-3 text-sm font-semibold text-[#244c3a]">
+                      <span className="inline-flex items-center gap-2 rounded-lg bg-muted px-4 py-3 text-sm font-semibold text-primary">
                         <CheckCircle2 size={17} />
                         Returned
                       </span>
@@ -344,7 +350,7 @@ export default function MyBorrowsPage() {
                         type="button"
                         onClick={() => handleReturn(record._id)}
                         disabled={isReturning}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#244c3a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#20392c] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-[#bd7656] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                       >
                         {isReturning ? (
                           <>
