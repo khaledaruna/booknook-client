@@ -205,6 +205,7 @@ textarea {
   border-color: var(--primary);
 }
 
+     
 /* =========================================
    BOOKNOOK EDITORIAL HERO SLIDER
 ========================================= */
@@ -1997,71 +1998,112 @@ textarea {
   font-size: 12px;
 }
 
+
 /* =========================================
-   FEATURE
+   BOOKNOOK FEATURE SECTION
 ========================================= */
 
 .feature-section {
   background: var(--background);
   color: var(--foreground);
-  padding: 30px 0;
+  padding: 80px 24px;
   transition:
-  background-color 0.3s ease,
-  color 0.3s ease;
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .feature-grid {
   display: grid;
-  grid-template-columns:  1fr;
-  align-items: center;
-  gap: 65px;
-  background: var(--surface);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
-.feature-visual {
-  min-height: 365px;
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  padding: 32px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--primary);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--card-foreground);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.feature-visual img {
-  width: 100%;
-  height: 365px;
-  object-fit: cover;
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #bd7656;
+  box-shadow: 0 12px 30px rgba(36, 76, 58, 0.08);
 }
 
-.feature-content h2 {
-  margin-top: 12px;
-  color: var(--foreground);
-  font-family: Georgia, serif;
-  font-size: clamp(34px, 4vw, 48px);
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.feature-content p {
-  margin-top: 19px;
-  color: var(--muted-foreground);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.feature-points {
-  display: grid;
-  gap: 15px;
-  margin: 27px 0 30px;
-}
-
-.feature-point {
+.feature-icon {
   display: flex;
   align-items: center;
-  gap: 11px;
-  color: var(--foreground);
-  font-size: 13px;
-  font-weight: 600;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 28px;
+  border-radius: 14px;
+  background: var(--muted);
+  color: var(--primary);
 }
+
+.feature-number {
+  position: absolute;
+  top: 35px;
+  right: 30px;
+  color: #bd7656;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+.feature-card h3 {
+  margin-bottom: 12px;
+  color: var(--foreground);
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.feature-card p {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .feature-section {
+    padding: 55px 18px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .feature-card {
+    min-height: 220px;
+    padding: 26px;
+  }
+}
+
 
 /* =========================================
    HOW IT WORKS
@@ -2253,15 +2295,19 @@ textarea {
 ========================================= */
 
 .footer {
-  padding: 60px 0 25px;
+ 
   background: #1d3328;
   color: white;
 }
 
 .footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 45px;
+    text-align: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4rem;
+    display: grid;
+         
+     padding-bottom: 22px;
+     border-bottom: 1px solid #ffffff22;
 }
 
 .footer .logo {
@@ -2270,17 +2316,100 @@ textarea {
 
 .footer-description {
   max-width: 330px;
-  margin-top: 17px;
+  margin: 17px;
   color: #c1cec3;
   font-size: 12px;
   line-height: 1.9;
 }
 
+.footer-description p {
+    display: block;
+   
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate;
+}
 .footer h4 {
   margin-bottom: 17px;
   font-family: Georgia, serif;
   font-size: 17px;
   font-weight: 500;
+}
+
+.footer h2 {
+  margin: 0 0 1.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+}
+.footer-grid > div {
+   display: grid;
+    justify-items: center;
+     align-content: start;
+
+     }
+.footer-links {
+  display: grid;
+  justify-items: center;
+ 
+  gap: 0.8rem;
+  color: #bccbc3;
+  font-style: normal;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.social-links a {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid #587067;
+  border-radius: 50%;
+  font-weight: 800;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.social-links a:hover {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.social-links svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+
+
+
+:focus-visible {
+  outline: 3px solid #e99368;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+  .desktop-nav,
+  .desktop-actions {
+    display: none;
+  }
+
+  .mobile-actions { display: flex; }
+  .mobile-menu { display: block; }
+
+}
+
+@media (max-width: 760px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .footer-bottom {
+    flex-direction: column;
+  }
 }
 
 .footer-links {
@@ -2296,11 +2425,10 @@ textarea {
 
 .footer-bottom {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  margin: 0 auto;
   gap: 15px;
-  margin-top: 45px;
-  padding-top: 22px;
-  border-top: 1px solid #ffffff22;
+  padding-top:22px;
   color: #b6c2b9;
   font-size: 11px;
 }
