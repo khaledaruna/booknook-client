@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
   title: {
     default: "BookNook | A Small Online Library",
-    template: "%s | BookNook",
+    template: "BookNook | %s",
   },
 
   description:
