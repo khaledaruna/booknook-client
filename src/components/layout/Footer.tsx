@@ -50,7 +50,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
 
-            <p>KhaledaRuna © {new Date().getFullYear()} Booknook | Made for readers, by readers</p>
+            <p>© {new Date().getFullYear()} Booknook | Made for readers, by readers</p>
          
 
         </div>

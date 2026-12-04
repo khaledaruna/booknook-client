@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 
   description:
     "Discover, share, and borrow books with the BookNook community.",
+ 
 
   applicationName: "BookNook",
 
